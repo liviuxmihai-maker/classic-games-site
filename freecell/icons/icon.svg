@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="104" fill="#1d4f91"/>
+      <rect x="70" y="80" width="80" height="112" rx="12" fill="none" stroke="#bfdbfe" stroke-width="6" stroke-dasharray="14 10"/><rect x="166" y="80" width="80" height="112" rx="12" fill="none" stroke="#bfdbfe" stroke-width="6" stroke-dasharray="14 10"/><rect x="262" y="80" width="80" height="112" rx="12" fill="none" stroke="#bfdbfe" stroke-width="6" stroke-dasharray="14 10"/><rect x="358" y="80" width="80" height="112" rx="12" fill="none" stroke="#bfdbfe" stroke-width="6" stroke-dasharray="14 10"/>
+      <g transform="translate(166 222)"><rect width="180" height="240" rx="20" fill="#fff"/>
+        <text x="24" y="62" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="56" fill="#c62828">K</text>
+        <text x="90" y="178" text-anchor="middle" font-family="Segoe UI Symbol, DejaVu Sans, sans-serif" font-size="120" fill="#c62828">♥</text></g>
+      <g transform="translate(262 80)"><rect width="80" height="112" rx="12" fill="#fff"/><text x="40" y="78" text-anchor="middle" font-family="Segoe UI Symbol, DejaVu Sans, sans-serif" font-size="60" fill="#1b1f24">♠</text></g></svg>

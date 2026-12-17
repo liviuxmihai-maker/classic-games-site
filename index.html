@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classic Games and Apps</title>
+<meta name="description" content="Classic games and private, offline tools for Windows. One small price, no ads, no subscription, no account.">
+<style>
+  :root { --bg: #f5f6f8; --surface: #fff; --text: #1d232b; --muted: #5c6672; --line: #dde1e6; --accent: #0067c0; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #101318; --surface: #191d24; --text: #e7eaee; --muted: #9aa3ad; --line: #2a303a; --accent: #4cc2ff; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; }
+  header, main, footer { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  header { padding-top: 56px; padding-bottom: 28px; }
+  h1 { font-size: clamp(30px, 5vw, 44px); margin: 0 0 8px; letter-spacing: -0.5px; }
+  header p { color: var(--muted); font-size: 19px; margin: 0; max-width: 640px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+  .card img.shot { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--line); }
+  .card .body { padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .card h2 { font-size: 18px; margin: 0; display: flex; gap: 10px; align-items: center; }
+  .card h2 img { width: 32px; height: 32px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; flex: 1; }
+  .store { margin-top: 10px; align-self: flex-start; background: var(--accent); color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-weight: 600; font-size: 14px; }
+  .store[aria-disabled=true] { background: var(--line); color: var(--muted); pointer-events: none; }
+  h2.sec { font-size: 15px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); margin: 28px 0 12px; }
+  .promise { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 40px 0; }
+  .promise div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .promise b { display: block; }
+  .promise span { color: var(--muted); font-size: 14px; }
+  footer { padding-top: 12px; padding-bottom: 40px; color: var(--muted); font-size: 14px; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Pay once. No ads. Nothing leaves your PC.</h1>
+  <p>Classic games and handy tools for Windows. No ads, no subscription, no account, no tracking, and your files stay on your computer.</p>
+</header>
+<main>
+  <h2 class="sec">Apps</h2>
+  <div class="grid" id="apps"></div>
+  <h2 class="sec">Games</h2>
+  <div class="grid" id="games"></div>
+  <div class="promise">
+    <div><b>No ads. Ever.</b><span>No banners, no videos, no “watch to continue”.</span></div>
+    <div><b>No subscription</b><span>One small purchase, yours to keep.</span></div>
+    <div><b>Works offline</b><span>Everything runs on your PC. Files are never uploaded.</span></div>
+    <div><b>Private</b><span>No account, no data collection.</span></div>
+  </div>
+</main>
+<footer><a href="privacy.html">Privacy policy</a></footer>
+<script>
+  // Paste each game's Microsoft Store link here once it is live (Partner Center > Product identity > URL).
+  const STORE = { freecell: '', wordsearch: '', minesweeper: '', solitaire: '', spider: '', sudoku: '', mahjong: '', reversi: '', chess: '', hearts: '', checkers: '', solitaire3: '', pdftoolkit: '', invoices: '', imageresizer: '', budget: '', habits: '', qrstudio: '', diary: '', flashcards: '', timetracker: '', spades: '', yatzy: '', nonograms: '', typing: '', backgammon: '', ginrummy: '', collage: '', twenty48: '', focus: '', fourinarow: '' };
+  const GAMES = [
+    ['minesweeper', 'Minesweeper Classic', 'Beginner, Intermediate, Expert and custom fields. Safe first click, chording, best times.', '1-intermediate'],
+    ['solitaire', 'Solitaire Classic', 'Klondike, draw one or three. Unlimited undo, hints, auto-finish and stats.', '1-table'],
+    ['spider', 'Spider Solitaire Classic', 'One, two or four suits. Unlimited undo, hints and statistics.', '1-two-suits'],
+    ['sudoku', 'Sudoku Classic', 'Unlimited puzzles in four levels plus a daily puzzle. Notes, hints and undo.', '1-medium'],
+    ['freecell', 'FreeCell Classic', 'The classic numbered deals, unlimited undo, hints and stats.', '1-table'],
+    ['wordsearch', 'Word Search Classic', 'Twenty themes, three sizes and a daily puzzle, with large clear letters.', '1-medium'],
+    ['mahjong', 'Mahjong Solitaire Classic', 'Five layouts including the classic Turtle. Every deal is solvable.', '1-turtle'],
+    ['solitaire3', 'Solitaire Collection', 'TriPeaks, Pyramid and Golf in one app, with undo, hints and statistics.', '1-tripeaks'],
+    ['hearts', 'Hearts Classic', 'The classic trick-taking card game against three computer players.', '2-trick'],
+    ['chess', 'Chess Classic', 'Five computer levels from beginner to strong, hints, undo and two-player mode.', '1-game'],
+    ['checkers', 'Checkers Classic', 'Draughts with forced captures and kings, four computer levels or two players.', '1-game'],
+    ['reversi', 'Reversi Classic', 'The classic disc-flipping strategy game with four computer levels.', '1-game'],
+    ['spades', 'Spades Classic', 'The partnership card game: bid, take tricks, go nil and watch your bags, with a computer partner.', '1-bid'],
+    ['yatzy', 'Yatzy Dice Classic', 'The five-dice scorecard game with Classic and Scandinavian rules. Solo, against the computer or with friends.', '1-play'],
+    ['nonograms', 'Nonograms Classic', 'Picture logic puzzles: 30 hand-drawn pictures, endless puzzles in four sizes and a daily puzzle.', '1-picture'],
+    ['backgammon', 'Backgammon Classic', 'Three computer levels or a friend on the same PC, with the doubling cube, gammons and hints.', '1-game'],
+    ['ginrummy', 'Gin Rummy Classic', 'Knock, gin, undercuts and lay-offs against the computer. Your melds are grouped for you.', '1-hand'],
+    ['twenty48', '2048 Classic', 'Slide and merge the tiles to reach 2048. Four board sizes, undo and best scores.', '1-board'],
+    ['fourinarow', 'Four in a Row Classic', 'Drop your discs and line up four before the computer does. Three levels or two players.', '1-game'],
+  ];
+  const APPS = [
+    ['pdftoolkit', 'PDF Toolkit', 'Merge, split, reorder, rotate and shrink PDFs, turn photos into PDFs and add page numbers, without uploading anything.', '1-merge'],
+    ['invoices', 'Invoice Maker', 'Professional invoices and quotes as PDF, with clients, taxes, numbering and paid tracking. No subscription.', '1-invoice'],
+    ['budget', 'Budget Tracker', 'Budgets, spending charts and bank CSV import, without linking your bank account or paying monthly.', '1-overview'],
+    ['imageresizer', 'Image Resizer & Converter', 'Batch resize and compress photos to JPG, PNG or WebP, hit an exact file-size limit, and strip location data.', '1-batch'],
+    ['habits', 'Habit Tracker', 'Streaks, flexible schedules and yearly heatmaps. One purchase instead of a monthly subscription.', '1-today'],
+    ['qrstudio', 'QR Code Studio', 'QR codes for links, Wi-Fi, contacts and more, with your colours and logo. PNG, SVG and print.', '1-wifi'],
+    ['timetracker', 'Time Tracker', 'One-click timer per project and client, billable hours and earnings, CSV and printable timesheets.', '1-timer'],
+    ['flashcards', 'Flashcards', 'Learn vocabulary and exam facts with spaced repetition. Import lists, hear cards read aloud.', '1-deck'],
+    ['diary', 'Private Diary', 'A password-protected, encrypted journal with moods, tags and search. Nothing leaves your PC.', '1-entry'],
+    ['typing', 'Typing Tutor', 'Learn to touch type with step-by-step lessons, typing tests, finger guides and a key-accuracy heatmap.', '1-lessons'],
+    ['collage', 'Photo Collage Maker', 'Layouts for up to 30 photos, spacing, rounded corners, backgrounds and captions. Your photos stay on your PC.', '1-mosaic'],
+    ['focus', 'Focus Timer', 'Timed focus sessions and breaks, a task list, daily goals and statistics. No subscription.', '1-timer'],
+  ];
+  const card = ([k, name, text, shot]) => `
+    <article class="card">
+      <img class="shot" src="${k}/screenshots/${shot}.png" alt="${name} screenshot" loading="lazy" onerror="this.remove()">
+      <div class="body">
+        <h2><img src="${k}/icons/icon-192.png" alt="" onerror="this.remove()">${name}</h2>
+        <p>${text}</p>
+        <a class="store" href="${STORE[k] || '#'}" aria-disabled="${!STORE[k]}">${STORE[k] ? 'Get it from Microsoft' : 'Coming soon to Microsoft Store'}</a>
+      </div>
+    </article>`;
+  document.getElementById('games').innerHTML = GAMES.map(card).join('');
+  document.getElementById('apps').innerHTML = APPS.map(card).join('');
+</script>
+</body>
+</html>
